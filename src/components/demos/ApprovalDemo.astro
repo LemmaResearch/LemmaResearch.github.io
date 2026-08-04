@@ -1,0 +1,21 @@
+---
+// LemmaShield signature demo — approval card (pending -> approved).
+// motion.ts wires every `.js-cardvis` (flips chip to Approved, fills SIGNED BY).
+interface Props {
+  idSuffix?: string;
+}
+const { idSuffix = '' } = Astro.props;
+const id = 'cardVis' + idSuffix;
+---
+
+<div class="p-vis js-cardvis" id={id}>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+    <span class="mono" style="font-size:10.5px;color:#8A9290">claude-agent-7f2a</span>
+    <span class="chip js-pchip"><i class="dot"></i><span class="js-pchipt">Pending</span></span>
+  </div>
+  <p style="font-size:13.5px;color:#C3CCCA;margin:0 0 14px;max-width:none">Update 1,204 customer records in production.</p>
+  <div class="mini-row"><span class="k">SCOPE</span><span class="v">crm.customers · write</span></div>
+  <div class="mini-row"><span class="k">POLICY</span><span class="v">bulk-write-review</span></div>
+  <div class="mini-row"><span class="k">COST</span><span class="v">S$0.42 · 18.4k tok</span></div>
+  <div class="mini-row"><span class="k">SIGNED BY</span><span class="v js-signedby">—</span></div>
+</div>

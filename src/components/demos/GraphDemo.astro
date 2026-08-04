@@ -1,0 +1,11 @@
+---
+// LemmaBrain signature demo — knowledge graph.
+// motion.ts wires every `.js-graph` (draws nodes/edges + one travelling pulse).
+interface Props {
+  idSuffix?: string;
+}
+const { idSuffix = '' } = Astro.props;
+const id = 'graph' + idSuffix;
+---
+
+<div class="p-vis"><svg class="gsvg js-graph" viewBox="0 0 300 210" id={id}></svg></div>

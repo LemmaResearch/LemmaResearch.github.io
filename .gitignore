@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+npm-debug.log*
+
+# Local tooling & editor state — not for the public repo
+.claude/
+.playwright-mcp/
+
+# QA screenshots (generated during review)
+*.jpeg
+*.jpg
+*.png
+!public/**/*.png
+!public/**/*.jpg
+!src/**/*.png
+
+# Unrelated work that lives in this working dir
+decks/
+
+# Old git history backup — never publish
+.git.backup-*/

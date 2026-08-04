@@ -1,0 +1,261 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+import { PRODUCTS } from '../data/products';
+import TerminalDemo from '../components/demos/TerminalDemo.astro';
+import ApprovalDemo from '../components/demos/ApprovalDemo.astro';
+import GraphDemo from '../components/demos/GraphDemo.astro';
+import PipelineDemo from '../components/demos/PipelineDemo.astro';
+
+const request = site.requestWorkspaceHref;
+const demoFor = { terminal: TerminalDemo, approval: ApprovalDemo, graph: GraphDemo, pipeline: PipelineDemo };
+---
+
+<BaseLayout>
+  <div id="artifacts" aria-hidden="true">
+    <div class="depth" id="d1"></div><div class="depth" id="d2"></div><div class="depth" id="d3"></div>
+  </div>
+
+  <div id="strip"><div class="flow" id="flow"></div></div>
+
+  <nav class="nav" id="nav">
+    <a href="#top" class="mark">LEMMALABS<span class="qed"></span></a>
+    <div class="nav-r">
+      <a href="#s5" class="lnk">ACCOUNTABILITY</a>
+      <a href="#s6" class="lnk">PLATFORM</a>
+      <a href="#s7" class="lnk">FOUNDRY</a>
+      <button class="tgl" id="tgl" aria-label="Toggle colour theme"></button>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section id="s1" class="panel">
+      <div class="wrap">
+        <div class="mark-big hero-mark" data-r>LEMMALABS<span class="qed"></span></div>
+        <p class="label" data-r style="margin-bottom:26px">I — The divergence</p>
+        <h1 class="serif t-xl" data-r>Intelligence is compounding.<br /><span style="color:var(--text-2)">Accountability is not.</span><span class="h-resolve">We change that. <span class="h-aa">Accountable AI.<span class="qed"></span></span></span></h1>
+        <div class="chart-hold">
+          <div class="chart-box">
+            <svg viewBox="0 0 400 310">
+              <line class="axis" x1="34" y1="278" x2="384" y2="278"></line>
+              <line class="axis" x1="34" y1="278" x2="34" y2="14"></line>
+              <path class="gapfill" id="gapfill" d="M34,270 C150,258 250,230 384,214 L384,262 C250,266 150,272 34,276 Z"></path>
+              <path class="ln" id="lnA" stroke="#B8862B" d="M34,274 C150,270 250,264 384,248"></path>
+              <path class="ln" id="lnI" stroke="currentColor" d="M34,272 C168,266 268,200 384,22"></path>
+              <text class="c-lab" id="labI" x="384" y="14" text-anchor="end" fill="currentColor">Intelligence</text>
+              <text class="c-lab" id="labA" x="384" y="266" text-anchor="end" fill="#B8862B">Accountability</text>
+            </svg>
+            <div class="gap-tag" id="gapTag"><span class="label">The accountability gap</span><span class="n mono" id="gapN">0%</span></div>
+          </div>
+          <div data-r>
+            <p class="lede" style="margin-bottom:20px">Every month, what was impossible becomes routine. Agents write code, move money, operate infrastructure, and make decisions across systems in seconds.</p>
+            <p class="lede" style="margin-bottom:20px">So we do the only thing we can. We constrain them. Read-only access. Sandboxes with nothing in them. A human watching every step.</p>
+            <p class="serif" style="font-style:italic;font-size:clamp(18px,2.2vw,27px);line-height:1.25;margin:0">The most capable workers ever built — permitted to do almost nothing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="s2" class="void" style="height:380vh">
+      <div class="wall-stage">
+        <div class="q-field" id="qField"></div>
+        <div class="wall-lines wrap">
+          <h2 class="serif t-l wl" id="wl1" style="margin-bottom:6px">Agents aren't limited by intelligence.</h2>
+          <h2 class="serif t-l wl" id="wl2" style="color:var(--v-bright)">They're limited by accountability.</h2>
+        </div>
+        <div class="q-answer" id="qAns">
+          <div class="a1">We can.</div>
+          <p class="after-wall">Build accountability into the computer itself — not bolted on afterwards — and agents no longer need to be constrained.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="s3" class="panel void">
+      <div class="wrap">
+        <div class="mark-big" data-r>LEMMALABS<span class="qed"></span></div>
+        <p class="lede" data-r style="margin:30px auto 0;max-width:42ch">We build the infrastructure that makes agents accountable enough to run without constraint.</p>
+        <h2 class="serif t-l" data-r style="margin:52px auto 0;max-width:17ch">To make AI agents the most accountable workers in history.<span class="qed" style="background:var(--v-bright)"></span></h2>
+        <p class="label" data-r style="margin-top:48px">A LemmaTree company · Founded by Temasek · Singapore</p>
+        <div class="cta-row" data-r>
+          <a href={request} class="btn btn-p">Request a workspace</a>
+          <a href="#s5" class="btn btn-g">Read the manifesto</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="s4" class="panel">
+      <div class="wrap">
+        <p class="label" data-r style="margin-bottom:34px">II — The name</p>
+        <h2 class="serif t-hero" data-r>Agents do the lemmas.<br />You keep the theorem.</h2>
+        <p class="lede" data-r style="margin:40px auto 0;max-width:48ch">A lemma is a smaller proposition proven on the way to a larger one — the load-bearing work beneath the destination. That is what an agent does. And that is what we are named after.</p>
+      </div>
+    </section>
+
+    <section id="s5">
+      <div class="dim-pin">
+        <div class="dim-head"><p class="label">III — Accountable AI is not one thing. It is six.</p></div>
+        <div class="wrap dim-inner">
+          <div class="dim-num" id="dimNum">01</div>
+          <div class="dim-txt">
+            <h3 id="dimTitle">Attribution</h3>
+            <p class="dq" id="dimQ">Who did this, and on whose authority?</p>
+            <span class="dim-owner" id="dimOwner">LemmaShield</span>
+          </div>
+        </div>
+        <div class="dim-prog" id="dimProg"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </section>
+
+    <section id="s6" class="void">
+      <div class="stack-pin" id="stackPin">
+        <div class="wrap stack-grid">
+          <div class="stack-left">
+            <p class="label" style="margin-bottom:22px;color:#454D4B">The platform, layer by layer</p>
+            <div class="stack-3d" id="stack3d">
+              {PRODUCTS.map((p, n) => (
+                <a class="layer" href={`/${p.slug}/`} data-layer={n} aria-label={`${p.name} — ${p.line}`}>
+                  <span class="layer-face">
+                    <span class="layer-idx">{String(n + 1).padStart(2, '0')}</span>
+                    <span class="layer-name">{p.name}</span>
+                    <span class="layer-verb">{p.verb}</span>
+                  </span>
+                  <span class="layer-edge"></span>
+                </a>
+              ))}
+            </div>
+            <div class="p-foot"><p class="label" style="color:#454D4B">Work &rarr; Sign &rarr; Cite &rarr; Ship</p></div>
+          </div>
+
+          <div class="stack-panel">
+            <div class="sp-text" id="spText">
+              <span class="p-idx" id="spIdx">{PRODUCTS[0].idx}</span>
+              <div class="p-name" id="spName">{PRODUCTS[0].name}</div>
+              <h3 class="p-line" id="spLine">{PRODUCTS[0].line}</h3>
+              <p class="p-body" id="spBody">{PRODUCTS[0].body}</p>
+              <div class="caps" id="spCaps">
+                {PRODUCTS[0].caps.map((c) => (
+                  <div class="cap"><div class="ck">{c.k}</div><div class="cv" set:html={c.v} /></div>
+                ))}
+              </div>
+              <div class="p-dims" id="spDims">
+                {PRODUCTS[0].dims.map((d) => <span>{d}</span>)}
+              </div>
+              <a class="sp-cta" id="spCta" href={`/${PRODUCTS[0].slug}/`}>Explore {PRODUCTS[0].name} &rarr;</a>
+            </div>
+            <div class="sp-vis">
+              {PRODUCTS.map((p, n) => {
+                const Demo = demoFor[p.demo];
+                return (
+                  <div class="sp-demo" data-demo={n} style={n === 0 ? '' : 'display:none'}>
+                    <Demo />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-mobile">
+        {PRODUCTS.map((p, n) => {
+          const Demo = demoFor[p.demo];
+          return (
+            <a class="sm-card" href={`/${p.slug}/`}>
+              <span class="p-idx">{p.idx}</span>
+              <div class="p-name">{p.name}</div>
+              <h3 class="p-line">{p.line}</h3>
+              <p class="p-body">{p.body}</p>
+              <Demo idSuffix={`-m${n}`} />
+              <span class="sm-more">Explore {p.name} &rarr;</span>
+            </a>
+          );
+        })}
+      </div>
+      <script
+        type="application/json"
+        id="stackData"
+        set:html={JSON.stringify(
+          PRODUCTS.map((p) => ({ slug: p.slug, idx: p.idx, name: p.name, line: p.line, body: p.body, caps: p.caps, dims: p.dims }))
+        )}
+      />
+    </section>
+
+    <section id="s7" class="panel void">
+      <div class="wrap">
+        <p class="label" data-r style="margin-bottom:30px">IV — The engine beneath all four</p>
+        <h2 class="serif t-xl" data-r>The Accountability Foundry</h2>
+        <p class="f-line" data-r>Where identity becomes proof.</p>
+        <p class="lede" data-r style="margin:38px auto 0;max-width:46ch">Every agent and every person carries an identity. Every action and every approval is signed against it. The record can be verified by anyone — <em style="color:#C3CCCA">including without us.</em></p>
+        <div class="chain" data-r>
+          <svg viewBox="0 0 900 90" id="chainSvg">
+            <path class="cl" id="chainPath" d="M60,45 H840"></path>
+            <g id="chainNodes"></g>
+          </svg>
+        </div>
+        <div class="convene" data-r>
+          <p class="label">Founding partners</p>
+          <div class="convene-box">
+            <div class="slot">IN CONVENING</div><div class="slot">IN CONVENING</div>
+            <div class="slot">IN CONVENING</div><div class="slot">IN CONVENING</div>
+          </div>
+        </div>
+        <div class="f-stats" data-r>
+          <div class="f-stat"><div class="n mono" data-count="2.4" data-suf="M">0</div><div class="c">Actions signed</div></div>
+          <div class="f-stat"><div class="n mono" data-count="18" data-suf="k">0</div><div class="c">Identities issued</div></div>
+          <div class="f-stat"><div class="n mono" data-count="100" data-suf="%">0</div><div class="c">Externally verifiable</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="s8">
+      <div class="wrap" style="width:100%">
+        <p class="label" data-r style="margin-bottom:26px">V — The evidence</p>
+        <h2 class="serif t-l" data-r style="max-width:16ch">Every action, as it happens.</h2>
+        <div class="bands" data-r>
+          <div class="band"><span class="n mono" data-count="99.98" data-suf="%">0</span><span class="c">Actions with a complete record</span></div>
+          <div class="band"><span class="n mono" data-count="41" data-suf="s">0</span><span class="c">Median time to decision</span></div>
+          <div class="band"><span class="n mono" data-count="3.7" data-suf="%">0</span><span class="c">Rejection rate · healthy floor 2%</span></div>
+          <div class="band"><span class="n mono" data-count="5" data-pre="&lt;" data-suf=" min">0</span><span class="c">To answer an auditor</span></div>
+        </div>
+        <div class="trail" data-r>
+          <div class="th"><span>Time</span><span>Identity</span><span>Action</span><span>Cost</span><span>Verdict</span></div>
+          <div id="rows"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="s9">
+      <div class="wrap" style="width:100%">
+        <p class="label" data-r style="margin-bottom:26px">VI — What we commit to</p>
+        <h2 class="serif t-l" data-r style="max-width:18ch;margin-bottom:40px">A lab named after proof cannot hide its limits.</h2>
+        <div data-r>
+          <div class="cmt"><div class="sq"></div><div><h4>The record is exportable and independently verifiable.</h4><p>If our audit trail is readable only inside our own console, we are selling a claim, not a proof.</p></div></div>
+          <div class="cmt"><div class="sq"></div><div><h4>We publish what we cannot see.</h4><p>Every oversight system has blind spots. We document ours, and we revise that document when our understanding changes.</p></div></div>
+          <div class="cmt"><div class="sq"></div><div><h4>We publish our own accountability metrics.</h4><p>Rejection rate, time-to-decision, cost per approved action. If our numbers stop making sense, we say so first.</p></div></div>
+        </div>
+        <p class="serif t-m" data-r style="margin-top:48px;font-style:italic;color:var(--text-2)">Hold us to them. The value of a proof is that it can be checked.</p>
+      </div>
+    </section>
+
+    <section id="close" class="panel void">
+      <div class="wrap">
+        <h2 class="serif t-hero" data-r>Trust that scales<br />as fast as intelligence.<span class="qed" style="background:var(--v-bright)"></span></h2>
+        <div class="cta-row" data-r>
+          <a href={request} class="btn btn-p">Request a workspace</a>
+          <a href="#s7" class="btn btn-g">The Foundry</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="void">
+      <div class="wrap foot">
+        <div>
+          <a href="#top" class="mark" style="color:#E9ECE8">LEMMALABS<span class="qed" style="background:#E9ECE8"></span></a>
+          <p class="mono" style="font-size:10px;color:var(--void-2);margin-top:12px;letter-spacing:.1em">LEMMACOMPUTER · LEMMASHIELD · LEMMABRAIN · LEMMAFORGE</p>
+          <p class="ghost-note">That strip has been running since you arrived.</p>
+        </div>
+        <p class="mono" style="font-size:10px;color:var(--void-2);text-align:right;line-height:2">A LEMMATREE COMPANY<br />FOUNDED BY TEMASEK<br />SINGAPORE · 2026</p>
+      </div>
+    </footer>
+  </main>
+</BaseLayout>

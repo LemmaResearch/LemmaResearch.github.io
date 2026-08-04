@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Request a workspace — LemmaLabs" description="Request a LemmaLabs workspace.">
+  <main id="top">
+    <section class="panel void request">
+      <div class="wrap request-inner">
+        <p class="label" style="margin-bottom:26px">Workspace request</p>
+        <h1 class="serif t-l" style="max-width:20ch;margin:0 auto">
+          Start with the work that needs accountable agents.<span class="qed" style="background:var(--v-bright)"></span>
+        </h1>
+        <p class="lede" style="margin:32px auto 0;max-width:52ch">
+          The public request channel is being configured. Until an approved destination is supplied, this page keeps the
+          conversion path explicit without sending your information to an unverified address.
+        </p>
+        <p class="notice mono">
+          <strong>Launch dependency:</strong> configure the approved LemmaLabs contact or scheduling destination.
+        </p>
+        <div class="cta-row" style="justify-content:center">
+          <a class="btn btn-p" href="/">Return to LemmaLabs</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .request {
+    min-height: 100svh;
+    text-align: center;
+  }
+  .request-inner {
+    display: block;
+  }
+  .notice {
+    max-width: 52ch;
+    margin: 30px auto 0;
+    padding: 14px 18px;
+    font-size: 11px;
+    line-height: 1.7;
+    letter-spacing: 0.02em;
+    color: var(--void-2);
+    border-left: 2px solid var(--amber);
+    text-align: left;
+  }
+  .notice strong {
+    color: var(--amber);
+    font-weight: 500;
+  }
+</style>

@@ -1,0 +1,1337 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background 0.6s var(--e), color 0.6s var(--e);
+}
+::selection {
+  background: var(--verdigris);
+  color: #fff;
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.serif {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 300;
+  letter-spacing: -0.022em;
+  line-height: 1.02;
+  margin: 0;
+}
+.t-hero {
+  font-size: clamp(42px, 8.6vw, 124px);
+}
+.t-xl {
+  font-size: clamp(36px, 6.6vw, 92px);
+}
+.t-l {
+  font-size: clamp(29px, 4.4vw, 60px);
+  line-height: 1.05;
+}
+.t-m {
+  font-size: clamp(21px, 2.7vw, 36px);
+  line-height: 1.15;
+}
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  font-weight: 500;
+}
+.lede {
+  font-size: clamp(15.5px, 1.4vw, 19.5px);
+  line-height: 1.62;
+  color: var(--text-2);
+  max-width: 60ch;
+}
+p {
+  max-width: 66ch;
+}
+.qed {
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  background: currentColor;
+  margin-left: 0.2em;
+}
+
+#artifacts {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.depth {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.af {
+  position: absolute;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  user-select: none;
+}
+.af.serifglyph {
+  font-family: 'Newsreader', serif;
+}
+.af.ok {
+  color: var(--verdigris);
+}
+.af svg {
+  display: block;
+}
+.af svg circle {
+  fill: currentColor;
+}
+.af svg line {
+  stroke: currentColor;
+  stroke-width: 0.8;
+}
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9995;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.6s var(--e), transform 0.6s var(--e);
+}
+.nav.on,
+.nav.is-solid {
+  opacity: 1;
+  transform: none;
+  /* Drop the difference blend once scrolled: on light sections it turned the
+     LEMMALABS mark into a near-invisible grey. A frosted bar keeps the brand
+     legible on both the paper and void sections, in either theme. */
+  mix-blend-mode: normal;
+  background: color-mix(in srgb, var(--canvas) 74%, transparent);
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  border-bottom: 1px solid var(--hairline);
+}
+.nav.on .mark,
+.nav.is-solid .mark {
+  color: var(--text);
+}
+.nav.on .mark .qed,
+.nav.is-solid .mark .qed {
+  background: var(--text);
+}
+.nav.on .lnk,
+.nav.is-solid .lnk {
+  color: var(--text);
+}
+.mark {
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.13em;
+  color: #fff;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.mark .qed {
+  background: #fff;
+  width: 0.48em;
+  height: 0.48em;
+  transition: transform 0.6s var(--e);
+}
+.mark:hover .qed {
+  transform: rotate(90deg) scale(1.2);
+}
+.nav-r {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.lnk {
+  color: #fff;
+  opacity: 0.55;
+  text-decoration: none;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.1em;
+  transition: opacity 0.3s;
+}
+.lnk:hover {
+  opacity: 1;
+}
+.tgl {
+  width: 42px;
+  height: 21px;
+  border-radius: 11px;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  background: none;
+  cursor: pointer;
+  position: relative;
+  padding: 0;
+  flex: none;
+}
+.tgl::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.5s var(--e);
+}
+[data-theme='dark'] .tgl::after {
+  transform: translateX(21px);
+}
+
+.void {
+  background: var(--void);
+  color: #e9ece8;
+}
+.void .label {
+  color: var(--void-2);
+}
+.void .lede {
+  color: #9aa3a1;
+}
+.panel {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 110px 0;
+}
+section {
+  position: relative;
+  z-index: 1;
+}
+
+.chart-hold {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 64px;
+  align-items: center;
+  width: 100%;
+  margin-top: 48px;
+}
+.chart-box {
+  position: relative;
+  aspect-ratio: 1 / 0.8;
+  width: 100%;
+}
+.chart-box svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.axis {
+  stroke: var(--hairline);
+  stroke-width: 1;
+}
+.ln {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.gapfill {
+  fill: var(--amber);
+  opacity: 0;
+}
+.c-lab {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0;
+}
+.gap-tag {
+  position: absolute;
+  top: 42%;
+  left: 48%;
+  opacity: 0;
+}
+.gap-tag .label {
+  color: var(--amber);
+  display: block;
+  margin-bottom: 2px;
+}
+.gap-tag .n {
+  font-family: 'Newsreader', serif;
+  font-size: clamp(22px, 3vw, 34px);
+  color: var(--text);
+}
+
+.wall-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+.q-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.q {
+  position: absolute;
+  opacity: 0;
+  color: #7e8785;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+.q.m {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(9.5px, 1.05vw, 12px);
+}
+.q.s {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-size: clamp(13px, 1.65vw, 19px);
+}
+.q.n {
+  font-size: clamp(11px, 1.2vw, 14px);
+}
+.q.big {
+  font-size: clamp(17px, 2.6vw, 30px);
+  color: #c3ccca;
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  white-space: normal;
+  width: min(88vw, 20ch);
+  text-align: center;
+}
+.wall-lines {
+  position: relative;
+  z-index: 4;
+}
+.wl {
+  opacity: 0;
+}
+.q-answer {
+  position: absolute;
+  z-index: 6;
+  opacity: 0;
+  width: 100%;
+  left: 0;
+  text-align: center;
+  padding: 0 24px;
+}
+.q-answer .a1 {
+  font-family: 'Newsreader', serif;
+  font-size: clamp(46px, 10vw, 120px);
+  color: var(--v-bright);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.after-wall {
+  max-width: 46ch;
+  margin: 22px auto 0;
+  color: #9aa3a1;
+  font-size: clamp(14px, 1.5vw, 18px);
+}
+
+#s3,
+#s4,
+#s7,
+#close {
+  text-align: center;
+  flex-direction: column;
+  justify-content: center;
+}
+.mark-big {
+  font-size: clamp(14px, 1.9vw, 19px);
+  letter-spacing: 0.34em;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.mark-big .qed {
+  width: 0.42em;
+  height: 0.42em;
+  background: var(--v-bright);
+}
+/* Opening-hero brand lockup — leads the first screen above the section label. */
+.hero-mark {
+  margin-bottom: 40px;
+  color: var(--text);
+}
+/* Hero resolution line: turns the paradox into a mission. Subordinate to the
+   paradox in size, but carries the verdigris accent so it reads as the answer.
+   Stays inside the single <h1> (spans only) — no second heading element. */
+.h-resolve {
+  display: block;
+  margin-top: 28px;
+  font-size: clamp(24px, 3.4vw, 46px);
+  line-height: 1.08;
+  color: var(--text);
+}
+.h-aa {
+  color: var(--v-bright);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.14em;
+}
+.h-aa .qed {
+  background: var(--v-bright);
+  width: 0.32em;
+  height: 0.32em;
+  align-self: center;
+}
+.cta-row {
+  display: flex;
+  gap: 11px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 36px;
+}
+.btn {
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 14px 24px;
+  border-radius: 2px;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s var(--e), background 0.35s, color 0.35s;
+  display: inline-block;
+}
+.btn-p {
+  background: var(--v-bright);
+  border-color: var(--v-bright);
+  color: #08090a;
+}
+.btn-g {
+  background: none;
+  border-color: rgb(255 255 255 / 0.3);
+  color: #e9ece8;
+}
+.btn-g:hover {
+  background: #e9ece8;
+  color: #08090a;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn-p::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.4), transparent);
+  transform: translateX(-100%);
+}
+.btn-p:hover::before {
+  animation: sweep 0.9s var(--e);
+}
+@keyframes sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+#s5 {
+  height: 560vh;
+}
+.dim-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.dim-inner {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(20px, 5vw, 80px);
+  align-items: center;
+}
+.dim-num {
+  font-family: 'Newsreader', serif;
+  font-size: clamp(84px, 19vw, 270px);
+  line-height: 0.78;
+  color: var(--hairline);
+  font-weight: 200;
+}
+.dim-txt h3 {
+  font-family: 'Newsreader', serif;
+  font-weight: 300;
+  font-size: clamp(28px, 5vw, 70px);
+  margin: 0 0 12px;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+.dim-txt .dq {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-size: clamp(16px, 2.1vw, 26px);
+  color: var(--text-2);
+  margin: 0;
+}
+.dim-owner {
+  margin-top: 20px;
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--verdigris);
+  border: 1px solid var(--verdigris);
+  padding: 5px 9px;
+  border-radius: 2px;
+}
+.dim-prog {
+  position: absolute;
+  left: 32px;
+  bottom: 48px;
+  display: flex;
+  gap: 5px;
+}
+.dim-prog i {
+  width: 22px;
+  height: 2px;
+  background: var(--hairline);
+  transition: background 0.5s;
+}
+.dim-prog i.on {
+  background: var(--verdigris);
+}
+.dim-head {
+  position: absolute;
+  top: 92px;
+  left: 32px;
+  right: 32px;
+}
+
+/* §6 — layered product stack. #s6 is tall; .stack-pin sticks for the scroll
+   budget while the active layer auto-advances Computer -> Shield -> Brain -> Forge. */
+#s6 {
+  height: 320vh;
+  position: relative;
+}
+.stack-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.stack-grid {
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  gap: 5vw;
+  align-items: center;
+  width: 100%;
+}
+.stack-left {
+  position: relative;
+}
+/* The 3D slab tower: an isometric-ish perspective, each layer a matte face with a
+   single verdigris accent edge. Active layer lifts + glows; others dim. */
+.stack-3d {
+  perspective: 1400px;
+  perspective-origin: 60% 40%;
+  height: 60vh;
+  min-height: 380px;
+  position: relative;
+}
+.layer {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  height: 108px;
+  text-decoration: none;
+  transform-style: preserve-3d;
+  transform: rotateX(58deg) rotateZ(-42deg) translateZ(var(--z, 0px));
+  transition: transform 0.42s var(--e), opacity 0.42s var(--e), filter 0.42s var(--e);
+  opacity: 0.5;
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+/* Stack them vertically in screen space; base (Computer) lowest, Forge on top. */
+.layer[data-layer='0'] { top: 58%; --z: 0px; }
+.layer[data-layer='1'] { top: 42%; --z: 34px; }
+.layer[data-layer='2'] { top: 26%; --z: 68px; }
+.layer[data-layer='3'] { top: 10%; --z: 102px; }
+.layer-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 22px;
+  background: linear-gradient(135deg, #12181a 0%, #0b1012 100%);
+  border: 1px solid var(--void-rule);
+  border-radius: 4px;
+}
+.layer-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 10px;
+  background: var(--verdigris);
+  opacity: 0.28;
+  border-radius: 0 0 4px 4px;
+  transform: translateZ(-1px);
+  transition: opacity 0.42s var(--e);
+}
+.layer-idx {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--void-2);
+}
+.layer-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: #c3ccca;
+  flex: 1;
+}
+.layer-verb {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--void-2);
+}
+.layer.is-active {
+  opacity: 1;
+  transform: rotateX(58deg) rotateZ(-42deg) translateZ(calc(var(--z, 0px) + 40px));
+  filter: drop-shadow(0 14px 26px rgb(30 107 87 / 0.34));
+}
+.layer.is-active .layer-face {
+  border-color: var(--v-bright);
+}
+.layer.is-active .layer-name {
+  color: #fff;
+}
+.layer.is-active .layer-edge {
+  opacity: 0.9;
+}
+.layer:focus-visible {
+  outline: 2px solid var(--v-bright);
+  outline-offset: 4px;
+}
+
+/* Synced panel — swaps text (crossfade) and shows the active product's demo. */
+.stack-panel {
+  min-width: 0;
+}
+.sp-text {
+  transition: opacity 0.24s var(--e);
+}
+.sp-cta {
+  display: inline-block;
+  margin-top: 22px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v-bright);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s var(--e);
+}
+.sp-cta:hover {
+  border-color: var(--v-bright);
+}
+.sp-vis {
+  margin-top: 26px;
+}
+
+/* Mobile fallback — vertical tappable cards, no pin, no 3D. */
+.stack-mobile {
+  display: none;
+}
+
+.p-idx {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--v-bright);
+}
+.p-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(17px, 2.3vw, 27px);
+  letter-spacing: 0.06em;
+  margin: 12px 0 14px;
+}
+.p-line {
+  font-family: 'Newsreader', serif;
+  font-weight: 300;
+  font-size: clamp(25px, 4vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+}
+.p-body {
+  color: #9aa3a1;
+  font-size: clamp(14px, 1.35vw, 17px);
+  line-height: 1.6;
+  margin: 0 0 26px;
+  max-width: 46ch;
+}
+.caps {
+  border-top: 1px solid var(--void-rule);
+}
+.cap {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 18px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--void-rule);
+}
+.cap .ck {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--void-2);
+  padding-top: 3px;
+}
+.cap .cv {
+  font-size: 13.5px;
+  color: #c3ccca;
+  line-height: 1.5;
+}
+.p-dims {
+  margin-top: 20px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.p-dims span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--void-2);
+  border: 1px solid var(--void-rule);
+  padding: 4px 8px;
+  border-radius: 2px;
+}
+.p-vis {
+  border: 1px solid var(--void-rule);
+  background: #0d1113;
+  border-radius: 3px;
+  padding: 22px;
+  min-height: 250px;
+}
+.term {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  line-height: 2;
+  color: #8a9290;
+}
+.term b {
+  color: var(--v-bright);
+  font-weight: 400;
+}
+.term .tl {
+  opacity: 0;
+}
+.term .held {
+  color: var(--amber);
+}
+/* The single moving element in the terminal: a blinking block caret. GSAP drives
+   the blink (see motion.ts); this is just the resting glyph. */
+.caret {
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  margin-left: 3px;
+  vertical-align: -2px;
+  background: var(--v-bright);
+  opacity: 0;
+}
+.mini-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--void-rule);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+}
+.mini-row:last-child {
+  border: none;
+}
+.mini-row .k {
+  color: #5c6462;
+}
+.mini-row .v {
+  color: #c3ccca;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border: 1px solid var(--amber);
+  color: var(--amber);
+  border-radius: 2px;
+  transition: all 0.5s var(--e);
+}
+.chip.ok {
+  border-color: var(--v-bright);
+  color: var(--v-bright);
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(184 134 43 / 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.pipe {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.pipe i {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5c6462;
+  border: 1px solid var(--void-rule);
+  padding: 6px 8px;
+  border-radius: 2px;
+  font-style: normal;
+  transition: all 0.4s var(--e);
+}
+.pipe i.lit {
+  color: #c3ccca;
+  border-color: #3a4240;
+}
+.pipe i.amb {
+  color: var(--amber);
+  border-color: var(--amber);
+}
+.pipe i.grn {
+  color: var(--v-bright);
+  border-color: var(--v-bright);
+}
+.pipe u {
+  color: #2a2f31;
+  text-decoration: none;
+}
+.gsvg {
+  width: 100%;
+  height: 210px;
+}
+.gsvg circle {
+  fill: var(--v-bright);
+  opacity: 0;
+}
+.gsvg line {
+  stroke: #2a2f31;
+  stroke-width: 1;
+  opacity: 0;
+}
+/* The one active edge that carries the travelling pulse. */
+.gsvg line.edge-active {
+  stroke: var(--v-bright);
+  stroke-width: 1.6;
+}
+.p-foot {
+  position: absolute;
+  bottom: 44px;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+
+#s7 {
+  background: radial-gradient(ellipse at 50% 42%, #0f1618 0%, var(--void) 62%);
+}
+.f-line {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-weight: 200;
+  font-size: clamp(20px, 3.2vw, 42px);
+  color: #9aa3a1;
+  margin: 22px 0 0;
+}
+.chain {
+  margin: 52px auto 0;
+  max-width: 900px;
+  width: 100%;
+}
+.chain svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.chain .cl {
+  stroke: var(--v-bright);
+  stroke-width: 1.4;
+  fill: none;
+}
+.chain text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  fill: var(--void-2);
+}
+.convene {
+  margin-top: 52px;
+}
+.convene-box {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 14px;
+}
+.slot {
+  width: 118px;
+  height: 42px;
+  border: 1px dashed #23292b;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  color: #333b39;
+}
+.f-stats {
+  display: flex;
+  gap: clamp(24px, 6vw, 80px);
+  justify-content: center;
+  margin-top: 58px;
+  flex-wrap: wrap;
+}
+.f-stat .n {
+  font-family: 'Newsreader', serif;
+  font-weight: 200;
+  font-size: clamp(28px, 4.2vw, 54px);
+}
+.f-stat .c {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--void-2);
+  margin-top: 5px;
+}
+
+.bands {
+  border-top: 1px solid var(--hairline);
+  margin-top: 52px;
+}
+.band {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--hairline);
+  transition: padding-left 0.5s var(--e);
+}
+.band:hover {
+  padding-left: 16px;
+}
+.band .n {
+  font-family: 'Newsreader', serif;
+  font-weight: 300;
+  font-size: clamp(30px, 4.6vw, 64px);
+  min-width: clamp(105px, 16vw, 230px);
+  letter-spacing: -0.03em;
+}
+.band .c {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.trail {
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  margin-top: 48px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.tr,
+.th {
+  display: grid;
+  grid-template-columns: 92px 140px 1fr 76px 86px;
+  gap: 14px;
+  padding: 11px 16px;
+  align-items: center;
+}
+.th {
+  border-bottom: 1px solid var(--hairline);
+  background: rgb(0 0 0 / 0.02);
+}
+[data-theme='dark'] .th {
+  background: rgb(255 255 255 / 0.03);
+}
+.th span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.tr {
+  border-bottom: 1px solid var(--hairline);
+}
+.tr:last-child {
+  border: none;
+}
+.tr span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  color: var(--text-2);
+}
+.tr .act {
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 12.5px;
+}
+.tr.new {
+  animation: rowin 0.7s var(--e);
+}
+@keyframes rowin {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+    background: var(--glow);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.v-ok {
+  color: var(--verdigris) !important;
+}
+.v-no {
+  color: var(--oxide) !important;
+}
+.v-wt {
+  color: var(--amber) !important;
+}
+
+.cmt {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 20px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.cmt .sq {
+  width: 12px;
+  height: 12px;
+  background: var(--verdigris);
+  margin-top: 7px;
+  transition: transform 0.6s var(--e);
+}
+.cmt:hover .sq {
+  transform: rotate(90deg) scale(1.25);
+}
+.cmt h4 {
+  margin: 0 0 5px;
+  font-size: 15.5px;
+  font-weight: 500;
+}
+.cmt p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+#strip {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9990;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: rgb(8 9 10 / 0.84);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgb(255 255 255 / 0.06);
+}
+#strip .flow {
+  display: flex;
+  gap: 34px;
+  white-space: nowrap;
+  animation: flow 62s linear infinite;
+  padding-left: 22px;
+}
+#strip span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: #454d4b;
+}
+#strip b {
+  color: var(--v-bright);
+  font-weight: 400;
+}
+@keyframes flow {
+  to {
+    transform: translateX(-50%);
+  }
+}
+footer {
+  border-top: 1px solid var(--void-rule);
+  padding: 48px 0 56px;
+}
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.ghost-note {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  color: #454d4b;
+  font-size: 13.5px;
+  margin-top: 16px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 9999;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.75rem 1rem;
+  transform: translateY(-160%);
+  background: var(--text);
+  color: var(--canvas);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+}
+.skip-link:focus {
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    padding: 0 20px;
+  }
+  .panel {
+    padding: 88px 0;
+  }
+  .chart-hold {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 32px;
+  }
+  .dim-inner {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .dim-num {
+    font-size: 26vw;
+  }
+  .dim-head {
+    top: 80px;
+    left: 20px;
+    right: 20px;
+  }
+  .dim-prog {
+    left: 20px;
+    bottom: 34px;
+  }
+  #s5 {
+    height: 400vh;
+  }
+  #s6 {
+    height: auto;
+  }
+  /* §6 goes flat on mobile: hide the pinned 3D stage, show the card list. */
+  .stack-pin {
+    display: none;
+  }
+  .stack-mobile {
+    display: block;
+    padding: 20px 20px 40px;
+  }
+  .sm-card {
+    display: block;
+    text-decoration: none;
+    padding: 32px 0 30px;
+    border-bottom: 1px solid var(--void-rule);
+  }
+  .sm-card:first-child {
+    border-top: 1px solid var(--void-rule);
+  }
+  .sm-card .p-body {
+    max-width: none;
+    margin-bottom: 20px;
+  }
+  .sm-card .sp-vis,
+  .sm-card .p-vis {
+    margin-top: 0;
+  }
+  .sm-more {
+    display: inline-block;
+    margin-top: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--v-bright);
+  }
+  .cap {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .th,
+  .tr {
+    grid-template-columns: 1fr 80px;
+  }
+  .th span:nth-child(1),
+  .th span:nth-child(2),
+  .th span:nth-child(4),
+  .tr span:nth-child(1),
+  .tr span:nth-child(2),
+  .tr span:nth-child(4) {
+    display: none;
+  }
+  .lnk {
+    display: none;
+  }
+  .band .n {
+    min-width: 96px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* The page must read as static AND complete: everything the motion layer
+     would normally reveal on scroll is forced visible here, so no content is
+     stranded at opacity 0 when the animations are suppressed. */
+  [data-r],
+  .nav,
+  .wl,
+  .q,
+  .q-answer,
+  .gapfill,
+  .c-lab,
+  .gap-tag,
+  .term .tl,
+  .gsvg circle,
+  .gsvg line,
+  .layer,
+  #chainNodes circle,
+  #chainNodes text {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .gapfill {
+    opacity: 0.15 !important;
+  }
+  /* Stack: no 3D transform under RM, so lay the layers out as a flat legible
+     list and drop the perspective/rotate entirely. First layer reads active. */
+  .stack-3d {
+    perspective: none;
+    height: auto;
+  }
+  .layer {
+    position: static;
+    left: auto;
+    right: auto;
+    height: auto;
+    margin-bottom: 10px;
+    opacity: 1 !important;
+  }
+  .layer-face {
+    position: static;
+  }
+  .layer-edge {
+    display: none;
+  }
+  .caret {
+    display: none;
+  }
+}
+:focus-visible {
+  outline: 2px solid var(--v-bright);
+  outline-offset: 3px;
+}

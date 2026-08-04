@@ -1,0 +1,16 @@
+---
+// LemmaForge signature demo — CI pipeline stages.
+// motion.ts wires every `.js-pipe` (lights stages in sequence + pulses the last).
+interface Props {
+  idSuffix?: string;
+}
+const { idSuffix = '' } = Astro.props;
+const id = 'pipe' + idSuffix;
+---
+
+<div class="p-vis">
+  <div class="pipe js-pipe" id={id}>
+    <i data-s>Prompt</i><u>&rarr;</u><i data-s>Diff</i><u>&rarr;</u><i data-s>Tests</i><u>&rarr;</u><i data-s>Scan</i><u>&rarr;</u><i data-s>Blast radius</i><u>&rarr;</u><i data-s data-amb>Human</i><u>&rarr;</u><i data-s data-grn>Production</i>
+  </div>
+  <p class="mono" style="font-size:9.5px;color:#454D4B;margin-top:26px;line-height:2">every artefact carries its origin<br />every deploy carries its approver</p>
+</div>

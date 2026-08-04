@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+import { productBySlug, type ProductSlug } from '../data/products';
+import TerminalDemo from './demos/TerminalDemo.astro';
+import ApprovalDemo from './demos/ApprovalDemo.astro';
+import GraphDemo from './demos/GraphDemo.astro';
+import PipelineDemo from './demos/PipelineDemo.astro';
+
+interface Props {
+  slug: ProductSlug;
+}
+const { slug } = Astro.props;
+const p = productBySlug(slug);
+const request = site.requestWorkspaceHref;
+const demoFor = { terminal: TerminalDemo, approval: ApprovalDemo, graph: GraphDemo, pipeline: PipelineDemo };
+const Demo = demoFor[p.demo];
+// LEMMABRAIN -> LemmaBrain (keep the internal capital).
+const rest = p.name.slice(5).toLowerCase();
+const display = 'Lemma' + rest.charAt(0).toUpperCase() + rest.slice(1);
+const title = `${display} — LemmaLabs`;
+---
+
+<BaseLayout title={title} description={p.line}>
+  <nav class="nav is-solid" id="nav">
+    <a href="/" class="mark">LEMMALABS<span class="qed"></span></a>
+    <div class="nav-r">
+      <a href="/#s6" class="lnk">ALL PRODUCTS</a>
+      <button class="tgl" id="tgl" aria-label="Toggle colour theme"></button>
+    </div>
+  </nav>
+
+  <main id="top" class="pp">
+    <section class="panel void pp-hero">
+      <div class="wrap pp-grid">
+        <div>
+          <span class="p-idx" data-r>{p.idx} · {p.verb}</span>
+          <h1 class="p-line pp-h1" data-r>{p.name}</h1>
+          <p class="pp-line serif" data-r>{p.line}</p>
+          <p class="p-body pp-body" data-r>{p.body}</p>
+          <div class="p-dims" data-r>{p.dims.map((d) => <span>{d}</span>)}</div>
+        </div>
+        <div class="pp-vis" data-r>
+          <Demo idSuffix="-pp" />
+        </div>
+      </div>
+    </section>
+
+    <section class="panel void pp-caps">
+      <div class="wrap">
+        <p class="label" data-r style="margin-bottom:28px">Capabilities</p>
+        <div class="caps" data-r>
+          {p.caps.map((c) => (
+            <div class="cap"><div class="ck">{c.k}</div><div class="cv" set:html={c.v} /></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="panel void pp-detail">
+      <div class="wrap">
+        <p class="label" data-r style="margin-bottom:20px">{p.detail.label}</p>
+        <h2 class="serif t-l" data-r style="max-width:20ch;margin-bottom:34px">{p.detail.heading}</h2>
+        <div class="pp-points" data-r>
+          {p.detail.points.map((pt) => (
+            <div class="pp-point"><span class="pp-k mono">{pt.k}</span><span class="pp-v">{pt.v}</span></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="panel void pp-cta">
+      <div class="wrap">
+        <h2 class="serif t-m" data-r style="max-width:22ch">Put {display} to work on something accountable.<span class="qed" style="background:var(--v-bright)"></span></h2>
+        <div class="cta-row" data-r>
+          <a href={request} class="btn btn-p">Request a workspace</a>
+          <a href="/#s6" class="btn btn-g">&larr; All products</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .pp-hero {
+    padding-top: 128px;
+  }
+  .pp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5vw;
+    align-items: center;
+    text-align: left;
+  }
+  .pp-h1 {
+    margin: 12px 0 8px;
+    font-size: clamp(30px, 5vw, 60px);
+  }
+  .pp-line {
+    font-style: italic;
+    font-weight: 200;
+    font-size: clamp(19px, 2.6vw, 30px);
+    color: #9aa3a1;
+    margin: 0 0 22px;
+  }
+  .pp-body {
+    margin-bottom: 24px;
+  }
+  /* Focused one-screen feel: the hero fills the viewport, but caps/detail/CTA are
+     compact sections rather than four stacked full-height panels. */
+  .pp-caps,
+  .pp-detail,
+  .pp-cta {
+    min-height: 0;
+    text-align: left;
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+  .pp-cta {
+    padding-bottom: 96px;
+  }
+  .pp-hero {
+    min-height: 92vh;
+  }
+  .pp-caps .wrap,
+  .pp-detail .wrap {
+    width: 100%;
+  }
+  .pp-points {
+    border-top: 1px solid var(--void-rule);
+  }
+  .pp-point {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 22px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--void-rule);
+  }
+  .pp-k {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--v-bright);
+    padding-top: 3px;
+  }
+  .pp-v {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #c3ccca;
+  }
+  @media (max-width: 900px) {
+    .pp-grid {
+      grid-template-columns: 1fr;
+      gap: 34px;
+    }
+    .pp-point {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>

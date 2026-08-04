@@ -1,0 +1,19 @@
+---
+// LemmaComputer signature demo — terminal transcript.
+// motion.ts wires every `.js-term` (reveals its .tl lines + one blinking caret).
+interface Props {
+  idSuffix?: string;
+}
+const { idSuffix = '' } = Astro.props;
+const id = 'term' + idSuffix;
+---
+
+<div class="term js-term" id={id}>
+  <div class="tl"><b>~</b> workspace · ws-4471 · claude-7f2a</div>
+  <div class="tl"><b>&rsaquo;</b> mounted /workspace · 12 files</div>
+  <div class="tl"><b>&rsaquo;</b> reading q3-reconciliation.xlsx</div>
+  <div class="tl"><b>&rsaquo;</b> 1,204 rows parsed · 3 variances found</div>
+  <div class="tl"><b>&rsaquo;</b> requesting write · crm.customers</div>
+  <div class="tl"><span class="held">&#9208; held for approval</span></div>
+  <div class="tl"><b>~</b> boundary: crm.customers only<span class="caret"></span></div>
+</div>
