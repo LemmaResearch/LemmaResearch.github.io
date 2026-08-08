@@ -9,21 +9,16 @@ import PipelineDemo from '../components/demos/PipelineDemo.astro';
 
 const request = site.requestWorkspaceHref;
 const demoFor = { terminal: TerminalDemo, approval: ApprovalDemo, graph: GraphDemo, pipeline: PipelineDemo };
+const firstProduct = PRODUCTS[0]!;
 ---
 
 <BaseLayout>
-  <div id="artifacts" aria-hidden="true">
-    <div class="depth" id="d1"></div><div class="depth" id="d2"></div><div class="depth" id="d3"></div>
-  </div>
-
-  <div id="strip"><div class="flow" id="flow"></div></div>
-
   <nav class="nav" id="nav">
     <a href="#top" class="mark">LEMMALABS<span class="qed"></span></a>
     <div class="nav-r">
       <a href="#s5" class="lnk">ACCOUNTABILITY</a>
       <a href="#s6" class="lnk">PLATFORM</a>
-      <a href="#s7" class="lnk">FOUNDRY</a>
+      <a href="#s7" class="lnk">TRACE</a>
       <button class="tgl" id="tgl" aria-label="Toggle colour theme"></button>
     </div>
   </nav>
@@ -45,12 +40,12 @@ const demoFor = { terminal: TerminalDemo, approval: ApprovalDemo, graph: GraphDe
               <text class="c-lab" id="labI" x="384" y="14" text-anchor="end" fill="currentColor">Intelligence</text>
               <text class="c-lab" id="labA" x="384" y="266" text-anchor="end" fill="#B8862B">Accountability</text>
             </svg>
-            <div class="gap-tag" id="gapTag"><span class="label">The accountability gap</span><span class="n mono" id="gapN">0%</span></div>
+            <div class="gap-tag" id="gapTag"><span class="label">The accountability gap</span></div>
           </div>
           <div data-r>
-            <p class="lede" style="margin-bottom:20px">Every month, what was impossible becomes routine. Agents write code, move money, operate infrastructure, and make decisions across systems in seconds.</p>
-            <p class="lede" style="margin-bottom:20px">So we do the only thing we can. We constrain them. Read-only access. Sandboxes with nothing in them. A human watching every step.</p>
-            <p class="serif" style="font-style:italic;font-size:clamp(18px,2.2vw,27px);line-height:1.25;margin:0">The most capable workers ever built — permitted to do almost nothing.</p>
+            <p class="lede" style="margin-bottom:20px">Every month, what was impossible becomes routine. Agents write code, operate software, move through company systems, and produce decisions in seconds.</p>
+            <p class="lede" style="margin-bottom:20px">The limiting question is no longer only what an agent can do. It is whether the organisation can authorise, review, and account for what it does.</p>
+            <p class="serif" style="font-style:italic;font-size:clamp(18px,2.2vw,27px);line-height:1.25;margin:0">The result is capable agents constrained until they are barely useful.</p>
           </div>
         </div>
       </div>
@@ -73,9 +68,9 @@ const demoFor = { terminal: TerminalDemo, approval: ApprovalDemo, graph: GraphDe
     <section id="s3" class="panel void">
       <div class="wrap">
         <div class="mark-big" data-r>LEMMALABS<span class="qed"></span></div>
-        <p class="lede" data-r style="margin:30px auto 0;max-width:42ch">We build the infrastructure that makes agents accountable enough to run without constraint.</p>
-        <h2 class="serif t-l" data-r style="margin:52px auto 0;max-width:17ch">To make AI agents the most accountable workers in history.<span class="qed" style="background:var(--v-bright)"></span></h2>
-        <p class="label" data-r style="margin-top:48px">A LemmaTree company · Founded by Temasek · Singapore</p>
+        <p class="lede" data-r style="margin:30px auto 0;max-width:42ch">LemmaLabs builds accountability into the environment where agent work happens.</p>
+        <h2 class="serif t-l" data-r style="margin:52px auto 0;max-width:17ch">Identity, boundaries, context, decisions, and records travel with the work.<span class="qed" style="background:var(--v-bright)"></span></h2>
+        <p class="label" data-r style="margin-top:48px">A LemmaTree company</p>
         <div class="cta-row" data-r>
           <a href={request} class="btn btn-p">Request a workspace</a>
           <a href="#s5" class="btn btn-g">Read the manifesto</a>
@@ -93,16 +88,16 @@ const demoFor = { terminal: TerminalDemo, approval: ApprovalDemo, graph: GraphDe
 
     <section id="s5">
       <div class="dim-pin">
-        <div class="dim-head"><p class="label">III — Accountable AI is not one thing. It is six.</p></div>
+        <div class="dim-head"><p class="label">III — Accountable AI is not one thing.</p></div>
         <div class="wrap dim-inner">
           <div class="dim-num" id="dimNum">01</div>
           <div class="dim-txt">
-            <h3 id="dimTitle">Attribution</h3>
-            <p class="dq" id="dimQ">Who did this, and on whose authority?</p>
-            <span class="dim-owner" id="dimOwner">LemmaShield</span>
+            <h3 id="dimTitle">Identity</h3>
+            <p class="dq" id="dimQ">Who initiated the work, and on whose authority?</p>
+            <span class="dim-owner" id="dimOwner">Actor · authority · model</span>
           </div>
         </div>
-        <div class="dim-prog" id="dimProg"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="dim-prog" id="dimProg"><i class="on"></i><i></i><i></i><i></i><i></i></div>
       </div>
     </section>
 
@@ -128,19 +123,19 @@ const demoFor = { terminal: TerminalDemo, approval: ApprovalDemo, graph: GraphDe
 
           <div class="stack-panel">
             <div class="sp-text" id="spText">
-              <span class="p-idx" id="spIdx">{PRODUCTS[0].idx}</span>
-              <div class="p-name" id="spName">{PRODUCTS[0].name}</div>
-              <h3 class="p-line" id="spLine">{PRODUCTS[0].line}</h3>
-              <p class="p-body" id="spBody">{PRODUCTS[0].body}</p>
+              <span class="p-idx" id="spIdx">{firstProduct.idx}</span>
+              <div class="p-name" id="spName">{firstProduct.name}</div>
+              <h3 class="p-line" id="spLine">{firstProduct.line}</h3>
+              <p class="p-body" id="spBody">{firstProduct.body}</p>
               <div class="caps" id="spCaps">
-                {PRODUCTS[0].caps.map((c) => (
+                {firstProduct.caps.map((c) => (
                   <div class="cap"><div class="ck">{c.k}</div><div class="cv" set:html={c.v} /></div>
                 ))}
               </div>
               <div class="p-dims" id="spDims">
-                {PRODUCTS[0].dims.map((d) => <span>{d}</span>)}
+                {firstProduct.dims.map((d) => <span>{d}</span>)}
               </div>
-              <a class="sp-cta" id="spCta" href={`/${PRODUCTS[0].slug}/`}>Explore {PRODUCTS[0].name} &rarr;</a>
+              <a class="sp-cta" id="spCta" href={`/${firstProduct.slug}/`}>Explore {firstProduct.name} &rarr;</a>
             </div>
             <div class="sp-vis">
               {PRODUCTS.map((p, n) => {
@@ -172,6 +167,7 @@ const demoFor = { terminal: TerminalDemo, approval: ApprovalDemo, graph: GraphDe
         })}
       </div>
       <script
+        is:inline
         type="application/json"
         id="stackData"
         set:html={JSON.stringify(
@@ -182,44 +178,36 @@ const demoFor = { terminal: TerminalDemo, approval: ApprovalDemo, graph: GraphDe
 
     <section id="s7" class="panel void">
       <div class="wrap">
-        <p class="label" data-r style="margin-bottom:30px">IV — The engine beneath all four</p>
-        <h2 class="serif t-xl" data-r>The Accountability Foundry</h2>
-        <p class="f-line" data-r>Where identity becomes proof.</p>
-        <p class="lede" data-r style="margin:38px auto 0;max-width:46ch">Every agent and every person carries an identity. Every action and every approval is signed against it. The record can be verified by anyone — <em style="color:#C3CCCA">including without us.</em></p>
+        <p class="label" data-r style="margin-bottom:30px">IV — The trace beneath all four</p>
+        <h2 class="serif t-xl" data-r>Where identity becomes proof.</h2>
+        <p class="lede" data-r style="margin:38px auto 0;max-width:52ch">The accountability chain connects who initiated the work, what authority applied, what the agent did, which context and policy informed the decision, and what outcome was recorded.</p>
         <div class="chain" data-r>
-          <svg viewBox="0 0 900 90" id="chainSvg">
+          <svg viewBox="0 0 900 90" id="chainSvg" role="img" aria-label="Identity, Scope, Action, Decision, Record">
             <path class="cl" id="chainPath" d="M60,45 H840"></path>
             <g id="chainNodes"></g>
           </svg>
         </div>
-        <div class="convene" data-r>
-          <p class="label">Founding partners</p>
-          <div class="convene-box">
-            <div class="slot">IN CONVENING</div><div class="slot">IN CONVENING</div>
-            <div class="slot">IN CONVENING</div><div class="slot">IN CONVENING</div>
-          </div>
-        </div>
-        <div class="f-stats" data-r>
-          <div class="f-stat"><div class="n mono" data-count="2.4" data-suf="M">0</div><div class="c">Actions signed</div></div>
-          <div class="f-stat"><div class="n mono" data-count="18" data-suf="k">0</div><div class="c">Identities issued</div></div>
-          <div class="f-stat"><div class="n mono" data-count="100" data-suf="%">0</div><div class="c">Externally verifiable</div></div>
+        <div class="trace-evidence" data-r aria-label="Evidence carried by the trace">
+          <span>Actor</span><span>Authority</span><span>Model</span><span>Source</span><span>Policy</span><span>Cost</span><span>Human decision</span><span>Correction</span><span>Record identifier</span>
         </div>
       </div>
     </section>
 
     <section class="panel" id="s8">
       <div class="wrap" style="width:100%">
-        <p class="label" data-r style="margin-bottom:26px">V — The evidence</p>
-        <h2 class="serif t-l" data-r style="max-width:16ch">Every action, as it happens.</h2>
-        <div class="bands" data-r>
-          <div class="band"><span class="n mono" data-count="99.98" data-suf="%">0</span><span class="c">Actions with a complete record</span></div>
-          <div class="band"><span class="n mono" data-count="41" data-suf="s">0</span><span class="c">Median time to decision</span></div>
-          <div class="band"><span class="n mono" data-count="3.7" data-suf="%">0</span><span class="c">Rejection rate · healthy floor 2%</span></div>
-          <div class="band"><span class="n mono" data-count="5" data-pre="&lt;" data-suf=" min">0</span><span class="c">To answer an auditor</span></div>
-        </div>
-        <div class="trail" data-r>
-          <div class="th"><span>Time</span><span>Identity</span><span>Action</span><span>Cost</span><span>Verdict</span></div>
-          <div id="rows"></div>
+        <p class="label" data-r style="margin-bottom:26px">V — One inspectable record</p>
+        <h2 class="serif t-l" data-r style="max-width:18ch">A record another party can inspect.</h2>
+        <p class="lede" data-r style="margin:30px 0 0;max-width:62ch">Every consequential action should answer the same questions: who initiated it, what authority applied, which systems it touched, why it was allowed or stopped, whether it was corrected, and who reviewed it.</p>
+        <div class="review-record" data-r aria-label="Illustrative accountability record">
+          <div class="record-head"><span>Illustrative accountability record</span><span class="record-state">Restricted</span></div>
+          <dl>
+            <div><dt>Component</dt><dd>vendor/automation-skill @ commit 7f2a</dd></div>
+            <div><dt>Requested scope</dt><dd>CRM read · email draft · no external send</dd></div>
+            <div><dt>Finding</dt><dd>Credential access declared; outbound destination not allowlisted</dd></div>
+            <div><dt>Decision</dt><dd>Run in isolation; require human approval before any network action</dd></div>
+            <div><dt>Evidence</dt><dd>Source pin · executable inventory · permission manifest · reviewer record</dd></div>
+          </dl>
+          <p>All identities, component names, commits and decisions in this record are illustrative.</p>
         </div>
       </div>
     </section>
@@ -229,20 +217,21 @@ const demoFor = { terminal: TerminalDemo, approval: ApprovalDemo, graph: GraphDe
         <p class="label" data-r style="margin-bottom:26px">VI — What we commit to</p>
         <h2 class="serif t-l" data-r style="max-width:18ch;margin-bottom:40px">A lab named after proof cannot hide its limits.</h2>
         <div data-r>
-          <div class="cmt"><div class="sq"></div><div><h4>The record is exportable and independently verifiable.</h4><p>If our audit trail is readable only inside our own console, we are selling a claim, not a proof.</p></div></div>
-          <div class="cmt"><div class="sq"></div><div><h4>We publish what we cannot see.</h4><p>Every oversight system has blind spots. We document ours, and we revise that document when our understanding changes.</p></div></div>
-          <div class="cmt"><div class="sq"></div><div><h4>We publish our own accountability metrics.</h4><p>Rejection rate, time-to-decision, cost per approved action. If our numbers stop making sense, we say so first.</p></div></div>
+          <div class="cmt"><div class="sq"></div><div><h4>We will make the record exportable and document how it can be checked.</h4><p>An inspectable record needs a defined format, mechanism and boundary—not just a promise.</p></div></div>
+          <div class="cmt"><div class="sq"></div><div><h4>We will document what the system cannot observe or guarantee.</h4><p>Every oversight system has blind spots. We state ours and revise them when our understanding changes.</p></div></div>
+          <div class="cmt"><div class="sq"></div><div><h4>We distinguish measured evidence from simulations and forward-looking claims.</h4><p>An illustrative interface is labelled as such. A public metric must have a source and an owner.</p></div></div>
         </div>
-        <p class="serif t-m" data-r style="margin-top:48px;font-style:italic;color:var(--text-2)">Hold us to them. The value of a proof is that it can be checked.</p>
+        <p class="serif t-m" data-r style="margin-top:48px;font-style:italic;color:var(--text-2)">The value of a proof is that someone else can check it.</p>
       </div>
     </section>
 
     <section id="close" class="panel void">
       <div class="wrap">
-        <h2 class="serif t-hero" data-r>Trust that scales<br />as fast as intelligence.<span class="qed" style="background:var(--v-bright)"></span></h2>
+        <h2 class="serif t-hero" data-r>Intelligence is compounding.<br />Accountability must keep pace.<span class="qed" style="background:var(--v-bright)"></span></h2>
+        <p class="lede" data-r style="margin:36px auto 0;max-width:50ch">Start with one controlled workspace, one consequential action, and the record needed to answer for it.</p>
         <div class="cta-row" data-r>
           <a href={request} class="btn btn-p">Request a workspace</a>
-          <a href="#s7" class="btn btn-g">The Foundry</a>
+          <a href={request} class="btn btn-g">Review a Skill or MCP server</a>
         </div>
       </div>
     </section>
@@ -252,9 +241,8 @@ const demoFor = { terminal: TerminalDemo, approval: ApprovalDemo, graph: GraphDe
         <div>
           <a href="#top" class="mark" style="color:#E9ECE8">LEMMALABS<span class="qed" style="background:#E9ECE8"></span></a>
           <p class="mono" style="font-size:10px;color:var(--void-2);margin-top:12px;letter-spacing:.1em">LEMMACOMPUTER · LEMMASHIELD · LEMMABRAIN · LEMMAFORGE</p>
-          <p class="ghost-note">That strip has been running since you arrived.</p>
         </div>
-        <p class="mono" style="font-size:10px;color:var(--void-2);text-align:right;line-height:2">A LEMMATREE COMPANY<br />FOUNDED BY TEMASEK<br />SINGAPORE · 2026</p>
+        <p class="mono" style="font-size:10px;color:var(--void-2);text-align:right;line-height:2">A LEMMATREE COMPANY</p>
       </div>
     </footer>
   </main>

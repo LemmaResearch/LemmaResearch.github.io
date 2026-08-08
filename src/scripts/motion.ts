@@ -12,9 +12,6 @@ if (g && ST) {
 
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const MOB = matchMedia('(max-width:900px)').matches;
-  const hex = '0123456789abcdef';
-  const rnd = (n: number) => Array.from({ length: n }, () => hex[(Math.random() * 16) | 0]).join('');
-  const p2 = (n: number) => String(n).padStart(2, '0');
 
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
 
@@ -35,102 +32,6 @@ if (g && ST) {
   addEventListener('scroll', navState, { passive: true });
   navState();
 
-  /* ARTIFACT LAYER */
-  const d1 = $('d1');
-  const d2 = $('d2');
-  const d3 = $('d3');
-  const GLYPH = ['∎', '⊢', '∴', '≡', '⟨⟩', '⌗', '∀', '⊨'];
-  function build(host: HTMLElement | null, count: number, sizeRange: number[], opRange: number[]) {
-    if (!host) return;
-    for (let n = 0; n < count; n++) {
-      const el = document.createElement('div');
-      el.className = 'af';
-      const r = Math.random();
-      if (r < 0.42) {
-        el.textContent = GLYPH[(Math.random() * GLYPH.length) | 0];
-        el.classList.add('serifglyph');
-        if (Math.random() < 0.14) el.classList.add('ok');
-      } else if (r < 0.72) {
-        el.textContent = rnd(8);
-      } else if (r < 0.88) {
-        const d = new Date(Date.now() - Math.random() * 9e6);
-        el.textContent = p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds());
-      } else {
-        const k = 3 + ((Math.random() * 4) | 0);
-        const pts: number[][] = [];
-        let s = '<svg width="70" height="56" viewBox="0 0 70 56">';
-        for (let i = 0; i < k; i++) pts.push([6 + Math.random() * 58, 6 + Math.random() * 44]);
-        pts.forEach((p, i) => {
-          if (i) s += '<line x1="' + pts[i - 1][0] + '" y1="' + pts[i - 1][1] + '" x2="' + p[0] + '" y2="' + p[1] + '"/>';
-        });
-        pts.forEach((p) => {
-          s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.8"/>';
-        });
-        el.innerHTML = s + '</svg>';
-      }
-      const sz = sizeRange[0] + Math.random() * (sizeRange[1] - sizeRange[0]);
-      el.style.fontSize = sz + 'px';
-      el.style.left = Math.random() * 104 - 2 + '%';
-      el.style.top = Math.random() * 190 - 45 + '%';
-      el.style.opacity = (opRange[0] + Math.random() * (opRange[1] - opRange[0])).toFixed(3);
-      el.style.transform = 'translate(-50%,-50%) rotate(' + (Math.random() * 30 - 15).toFixed(1) + 'deg)';
-      el.dataset.rot = (Math.random() * 26 - 13).toFixed(1);
-      host.appendChild(el);
-    }
-  }
-  if (!RM) {
-    build(d1, MOB ? 4 : 11, MOB ? [9, 14] : [11, 20], [0.05, 0.085]);
-    build(d2, MOB ? 5 : 11, MOB ? [12, 19] : [16, 30], [0.06, 0.1]);
-    build(d3, MOB ? 3 : 8, MOB ? [16, 26] : [24, 46], [0.07, 0.13]);
-    ([[d1, 0.14], [d2, 0.34], [d3, 0.62]] as [HTMLElement | null, number][]).forEach(function (pair) {
-      if (!pair[0]) return;
-      g.to(pair[0], {
-        y: function () {
-          return -(document.body.scrollHeight - innerHeight) * pair[1];
-        },
-        ease: 'none',
-        scrollTrigger: { start: 0, end: 'max', scrub: true, invalidateOnRefresh: true },
-      });
-    });
-    g.utils.toArray('.af').forEach(function (el: HTMLElement) {
-      g.to(el, { rotate: '+=' + el.dataset.rot, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 1.4 } });
-    });
-    if (!MOB && document.getElementById('artifacts')) {
-      let t: number;
-      ST.create({
-        start: 0,
-        end: 'max',
-        onUpdate: function (self: any) {
-          const v = Math.min(Math.abs(self.getVelocity()) / 380, 3);
-          g.set('#artifacts', { filter: 'blur(' + v.toFixed(2) + 'px)' });
-          clearTimeout(t);
-          t = window.setTimeout(function () {
-            g.to('#artifacts', { filter: 'blur(0px)', duration: 0.6, ease: 'sine.out' });
-          }, 90);
-        },
-      });
-    }
-  }
-
-  /* HASH STRIP */
-  const flow = $('flow');
-  const ACTS = ['action.signed', 'identity.issued', 'approval.recorded', 'record.verified', 'scope.checked', 'credential.rotated'];
-  function items() {
-    return Array.from({ length: 16 }, function () {
-      const d = new Date(Date.now() - Math.random() * 6e6);
-      return (
-        '<span>' + p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()) + ' · ' +
-        ACTS[(Math.random() * ACTS.length) | 0] + ' · <b>' + rnd(10) + '</b></span>'
-      );
-    }).join('');
-  }
-  if (flow) {
-    flow.innerHTML = items() + items();
-    setInterval(function () {
-      flow.innerHTML = items() + items();
-    }, 48000);
-  }
-
   /* REVEALS — suppressed under reduced motion (CSS keeps [data-r] visible). */
   if (!RM)
     g.utils.toArray('[data-r]').forEach(function (el: HTMLElement) {
@@ -144,13 +45,11 @@ if (g && ST) {
   const labA = $('labA');
   const gapfill = $('gapfill');
   const gapTag = $('gapTag');
-  const gapN = $('gapN');
-  if (lnI && lnA && gapN && RM) {
-    // Static, complete state: lines fully drawn, labels/fill/tag shown, gap at 340%.
+  if (lnI && lnA && RM) {
+    // Static, complete state. The diagram is qualitative and carries no invented measurement.
     g.set([labI, labA, gapTag], { opacity: 1 });
     g.set(gapfill, { opacity: 0.15 });
-    gapN.textContent = '340%';
-  } else if (lnI && lnA && gapN) {
+  } else if (lnI && lnA) {
     [lnI, lnA].forEach(function (p) {
       const L = p.getTotalLength();
       g.set(p, { strokeDasharray: L, strokeDashoffset: L });
@@ -161,14 +60,6 @@ if (g && ST) {
       .to([labI, labA], { opacity: 1, duration: 0.4 }, '-=.5')
       .to(gapfill, { opacity: 0.15, duration: 0.7 }, '-=.3')
       .to(gapTag, { opacity: 1, duration: 0.5 }, '<');
-    g.to({ v: 0 }, {
-      v: 340,
-      ease: 'none',
-      scrollTrigger: { trigger: '#s1', start: 'top 30%', end: 'bottom 65%', scrub: 0.8 },
-      onUpdate: function (this: any) {
-        gapN.textContent = Math.round(this.targets()[0].v) + '%';
-      },
-    });
   }
 
   /* WALL */
@@ -194,8 +85,9 @@ if (g && ST) {
       const d = document.createElement('div');
       d.className = 'q ' + item[1];
       d.textContent = item[0];
-      d.style.left = useP[n][0] + '%';
-      d.style.top = useP[n][1] + '%';
+      const position = useP[n]!;
+      d.style.left = position[0] + '%';
+      d.style.top = position[1] + '%';
       qField.appendChild(d);
     });
     const bigQ = document.createElement('div');
@@ -209,19 +101,12 @@ if (g && ST) {
       .to(wl1, { opacity: 1, duration: 0.5 })
       .to(wl2, { opacity: 1, duration: 0.5 }, '+=.3')
       .to([wl1, wl2], { opacity: 0.12, y: -28, duration: 0.8 }, '+=.5')
-      .to(qEls, { opacity: 1, duration: 0.5, stagger: { each: 0.11, from: 'random' } }, '-=.6')
+      .to(qEls, { opacity: 1, duration: 0.5, stagger: { each: 0.11, from: 'center' } }, '-=.6')
       .to(bigQ, { opacity: 1, duration: 0.6 }, '+=.2')
       .to(qEls, { opacity: 0.11, duration: 0.5 }, '+=.4')
       .to(bigQ, { opacity: 0.11, duration: 0.5 }, '<')
       .to(qAns, { opacity: 1, duration: 0.7 }, '-=.2')
       .to(qEls.concat([bigQ]), { opacity: 0, duration: 0.6 }, '+=.4');
-    if (!RM && !MOB)
-      qEls.forEach(function (el, n) {
-        g.to(el, {
-          y: '+=' + (n % 2 ? 13 : -13), x: '+=' + (n % 3 ? 7 : -7),
-          duration: 5 + (n % 4), repeat: -1, yoyo: true, ease: 'sine.inOut', delay: n * 0.14,
-        });
-      });
   }
 
   /* DIMENSIONS */
@@ -231,19 +116,19 @@ if (g && ST) {
   const dimOwner = $('dimOwner');
   const dimProg = $('dimProg');
   if (dimNum && dimTitle && dimQ && dimOwner && dimProg) {
-    const DIMS = [
-      ['01', 'Attribution', 'Who did this, and on whose authority?', 'LemmaShield'],
-      ['02', 'Explainability', 'Why this action, and not another?', 'LemmaBrain'],
-      ['03', 'Scope', 'Was it inside the permission granted?', 'LemmaComputer'],
-      ['04', 'Auditability', "Can we prove it to someone who doesn't trust us?", 'LemmaShield'],
-      ['05', 'Answerability', 'Can a human stand up and explain this?', 'LemmaShield'],
-      ['06', 'Cost & Return', 'What did it cost, and was it worth it?', 'All four products'],
+    const DIMS: [string, string, string, string][] = [
+      ['01', 'Identity', 'Who initiated the work, and on whose authority?', 'Actor · authority · model'],
+      ['02', 'Scope', 'What systems, data, cost, and actions were available?', 'Boundary · permissions · cost'],
+      ['03', 'Action', 'What changed, which systems were touched, and can it be corrected?', 'Effect · systems · correction'],
+      ['04', 'Decision', 'Which policy applied, and where did human judgement enter?', 'Policy · context · reviewer'],
+      ['05', 'Record', 'What evidence, outcome, and correction history remain?', 'Evidence · outcome · history'],
     ];
     let cur = -1;
     function setDim(n: number) {
       if (n === cur) return;
       cur = n;
       const d = DIMS[n];
+      if (!d) return;
       g.to([dimNum, dimTitle, dimQ, dimOwner], {
         opacity: 0, y: -14, duration: 0.2, ease: 'power2.in',
         onComplete: function () {
@@ -262,7 +147,7 @@ if (g && ST) {
     ST.create({
       trigger: '#s5', start: 'top top', end: 'bottom bottom',
       onUpdate: function (s: any) {
-        setDim(Math.min(5, Math.floor(s.progress * 6)));
+        setDim(Math.min(4, Math.floor(s.progress * 5)));
       },
     });
   }
@@ -405,7 +290,7 @@ if (g && ST) {
     const edges: SVGLineElement[] = [];
     N.forEach(function (pt, n) {
       if (n) {
-        const pv = N[n - 1];
+        const pv = N[n - 1]!;
         const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
         l.setAttribute('x1', String(pv[0]));
         l.setAttribute('y1', String(pv[1]));
@@ -427,7 +312,7 @@ if (g && ST) {
     // One active edge carries a verdigris pulse via strokeDashoffset (the single
     // moving element). Kept subtle and gated off mobile / reduced motion.
     if (!RM && !MOB && edges.length) {
-      const active = edges[2] || edges[0];
+      const active = (edges[2] || edges[0])!;
       active.classList.add('edge-active');
       const len = (active as any).getTotalLength ? (active as any).getTotalLength() : 60;
       g.set(active, { strokeDasharray: len * 0.4 + ' ' + len, strokeDashoffset: len });
@@ -461,7 +346,7 @@ if (g && ST) {
   const chainPath = $('chainPath') as unknown as SVGPathElement | null;
   const cg = $('chainNodes');
   if (chainPath && cg) {
-    const CH = ['IDENTITY', 'ACTION', 'APPROVAL', 'RECORD', 'VERIFY'];
+    const CH = ['IDENTITY', 'SCOPE', 'ACTION', 'DECISION', 'RECORD'];
     CH.forEach(function (t, n) {
       const x = 60 + n * 195;
       const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
@@ -485,50 +370,6 @@ if (g && ST) {
     const L = chainPath.getTotalLength();
     g.set(chainPath, { strokeDasharray: L, strokeDashoffset: L });
     g.to(chainPath, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.out', scrollTrigger: { trigger: '#s7', start: 'top 62%' } });
-  }
-
-  /* COUNTERS — under reduced motion, render the final value immediately. */
-  g.utils.toArray('[data-count]').forEach(function (el: HTMLElement) {
-    const t = parseFloat(el.dataset.count!);
-    const dec = (el.dataset.count!.split('.')[1] || '').length;
-    const pre = el.dataset.pre || '';
-    const suf = el.dataset.suf || '';
-    if (RM) {
-      el.textContent = pre + t.toFixed(dec) + suf;
-      return;
-    }
-    g.to({ v: 0 }, {
-      v: t, duration: 1.7, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' },
-      onUpdate: function (this: any) {
-        el.textContent = pre + this.targets()[0].v.toFixed(dec) + suf;
-      },
-    });
-  });
-
-  /* TRAIL */
-  const rows = $('rows');
-  if (rows) {
-    const AG = ['claude-7f2a', 'codex-b31', 'openclaw-04e', 'claude-2d9', 'cowork-88a'];
-    const AC = [
-      'Updated 1,204 CRM records', 'Deployed build #4471', 'Exported Q3 reconciliation',
-      'Queried graph · 38 nodes', 'Rotated service credentials', 'Generated invoice batch',
-      'Merged PR #812 after gate', 'Read policy · risk-register-v4',
-    ];
-    const VD: [string, string][] = [['Approved', 'v-ok'], ['Approved', 'v-ok'], ['Approved', 'v-ok'], ['Pending', 'v-wt'], ['Denied', 'v-no']];
-    function pushRow() {
-      const d = new Date();
-      const v = VD[(Math.random() * VD.length) | 0];
-      const el = document.createElement('div');
-      el.className = 'tr new';
-      el.innerHTML =
-        '<span>' + p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()) + '</span>' +
-        '<span>' + AG[(Math.random() * AG.length) | 0] + '</span><span class="act">' + AC[(Math.random() * AC.length) | 0] + '</span>' +
-        '<span>S$' + (Math.random() * 0.9 + 0.05).toFixed(2) + '</span><span class="' + v[1] + '">' + v[0] + '</span>';
-      rows!.prepend(el);
-      while (rows!.children.length > 7) rows!.lastChild!.remove();
-    }
-    for (let k = 0; k < 7; k++) pushRow();
-    setInterval(pushRow, 4400);
   }
 
   addEventListener('load', function () {

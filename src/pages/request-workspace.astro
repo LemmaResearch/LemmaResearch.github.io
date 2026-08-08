@@ -1,25 +1,55 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
 ---
 
-<BaseLayout title="Request a workspace — LemmaLabs" description="Request a LemmaLabs workspace.">
+<BaseLayout
+  title="Agent Skill & MCP Risk Review — LemmaLabs"
+  description="Request an evidence-led review of an Agent Skill, plugin or MCP server before it reaches a governed workspace."
+>
   <main id="top">
     <section class="panel void request">
       <div class="wrap request-inner">
-        <p class="label" style="margin-bottom:26px">Workspace request</p>
+        <p class="label" style="margin-bottom:26px">Agent Skill &amp; MCP Risk Review</p>
         <h1 class="serif t-l" style="max-width:20ch;margin:0 auto">
-          Start with the work that needs accountable agents.<span class="qed" style="background:var(--v-bright)"></span>
+          Know what an agent extension can do before you trust it.<span class="qed" style="background:var(--v-bright)"></span>
         </h1>
         <p class="lede" style="margin:32px auto 0;max-width:52ch">
-          The public request channel is being configured. Until an approved destination is supplied, this page keeps the
-          conversion path explicit without sending your information to an unverified address.
+          Start with one Skill, plugin or MCP server. We review its provenance, executable surface, requested access,
+          outbound paths and hidden instructions, then return an evidence pack with a clear deployment decision.
         </p>
-        <p class="notice mono">
-          <strong>Launch dependency:</strong> configure the approved LemmaLabs contact or scheduling destination.
-        </p>
-        <div class="cta-row" style="justify-content:center">
-          <a class="btn btn-p" href="/">Return to LemmaLabs</a>
+
+        <div class="review-grid" aria-label="Review scope and deliverable">
+          <section class="review-card">
+            <p class="label">Send</p>
+            <h2>The component and its intended boundary.</h2>
+            <ul>
+              <li>Repository URL and exact commit or release</li>
+              <li>Where it will run and who will use it</li>
+              <li>Credentials, data and systems it may reach</li>
+              <li>Actions it is expected to perform</li>
+            </ul>
+          </section>
+          <section class="review-card">
+            <p class="label">Receive</p>
+            <h2>An inspectable deployment decision.</h2>
+            <ul>
+              <li>Source and executable inventory</li>
+              <li>Instruction, secret and outbound-risk findings</li>
+              <li>Recommended permissions and isolation</li>
+              <li>Approve, restrict or reject decision record</li>
+            </ul>
+          </section>
         </div>
+
+        <div class="cta-row request-actions">
+          <a class="btn btn-p" href={site.skillReviewHref}>Request the risk review</a>
+          <a class="btn btn-g" href="/">Return to LemmaLabs</a>
+        </div>
+        <p class="routing mono">
+          This opens your email client. Requests currently route through LemmaTree's published business address,
+          <a href={`mailto:${site.intakeEmail}`}>{site.intakeEmail}</a>; this site does not collect form data.
+        </p>
       </div>
     </section>
   </main>
@@ -32,20 +62,53 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
   .request-inner {
     display: block;
+    padding-top: clamp(88px, 12vh, 144px);
+    padding-bottom: clamp(72px, 10vh, 120px);
   }
-  .notice {
-    max-width: 52ch;
-    margin: 30px auto 0;
-    padding: 14px 18px;
-    font-size: 11px;
-    line-height: 1.7;
-    letter-spacing: 0.02em;
-    color: var(--void-2);
-    border-left: 2px solid var(--amber);
+  .review-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    max-width: 900px;
+    margin: 52px auto 0;
+    background: var(--void-rule);
+    border: 1px solid var(--void-rule);
     text-align: left;
   }
-  .notice strong {
-    color: var(--amber);
+  .review-card {
+    padding: clamp(24px, 4vw, 42px);
+    background: var(--void);
+  }
+  .review-card h2 {
+    margin: 14px 0 20px;
+    font-size: 18px;
     font-weight: 500;
+    color: #e9ece8;
+  }
+  .review-card ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    color: #9aa3a1;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .request-actions {
+    justify-content: center;
+    margin-top: 40px;
+  }
+  .routing {
+    max-width: 70ch;
+    margin: 24px auto 0;
+    color: var(--void-2);
+    font-size: 10px;
+    line-height: 1.7;
+  }
+  .routing a {
+    color: #9aa3a1;
+  }
+  @media (max-width: 680px) {
+    .review-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
