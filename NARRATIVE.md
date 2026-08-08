@@ -377,6 +377,8 @@ Do not restore these claims from the Claude prototype without evidence:
 
 - `Request a workspace` must resolve to a real approved destination before public launch.
 - An unresolved prototype destination must visibly identify itself as a launch dependency.
+- The request page may lead with an **Agent Skill & MCP Risk Review** as the concrete first engagement. The review must be described as an evidence-led diagnostic, not as a certification or a substitute for legal advice.
+- Until LemmaLabs has its own approved intake address, requests may route through LemmaTree's published general business address (`info@lemmatree.com`). The page must disclose that routing and must not collect form data client-side.
 - Product definitions render from one structured source.
 - Locked copy changes require an update to this document.
 - Illustrative records must be labelled in visible copy and source data.

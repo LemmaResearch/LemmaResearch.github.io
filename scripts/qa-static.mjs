@@ -51,33 +51,36 @@ const requiredCopy = [
   'You keep the theorem.',
   'We can.',
   "They're limited by accountability.",
-  'The Accountability Foundry',
-  'Trust that scales',
-  'as fast as intelligence.',
+  'Where identity becomes proof.',
+  'Illustrative accountability record',
+  'Accountability must keep pace.',
   // Products
   'LEMMACOMPUTER',
   'LEMMASHIELD',
   'LEMMABRAIN',
   'LEMMAFORGE',
-  // Restored evidence stats (data-count values render at 0 pre-JS, so assert
-  // against the labels and the ghost note instead).
-  'Actions signed',
-  'Identities issued',
-  'Externally verifiable',
-  'That strip has been running since you arrived.',
   'Request a workspace',
+  'Review a Skill or MCP server',
 ];
 
 for (const text of requiredCopy) assert(visibleText.includes(text), `Required locked copy is missing: ${text}`);
 
-// Prohibited: crypto vocabulary and the superseded Codex "illustrative" framing.
-// (Not "token"/"crypto" as bare words — the wall legitimately asks about LLM
-// token spend; only the blockchain/ledger sense is off-brief.)
+// Prohibited: crypto vocabulary, unsupported aggregate claims and implied partners.
 const prohibited = [
   'REC-DEMO-0417',
-  'Illustrative accountability record',
   'blockchain',
   'cryptocurrency',
+  '340% accountability gap',
+  'Actions signed',
+  'Identities issued',
+  'Externally verifiable',
+  'Actions with a complete record',
+  'Median time to decision',
+  'Rejection rate · healthy floor 2%',
+  'To answer an auditor',
+  'Founding partners',
+  'IN CONVENING',
+  'independently verifiable',
 ];
 for (const term of prohibited) assert(!visibleText.includes(term), `Prohibited copy present: ${term}`);
 
@@ -122,6 +125,21 @@ for (const product of products) {
   for (const target of pageHashes) assert(pageIds.includes(target), `${product.slug} internal link does not resolve: #${target}`);
 }
 
+// Conversion page: an intentional, inspectable contact path with no client-side form collection.
+const requestPath = path.join(distRoot, 'request-workspace', 'index.html');
+const requestHtml = await readFile(requestPath, 'utf8');
+const requestText = requestHtml
+  .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+  .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/&amp;/g, '&')
+  .replace(/\s+/g, ' ')
+  .trim();
+assert(requestText.includes('Agent Skill & MCP Risk Review'), 'Request page is missing the concrete risk-review offer.');
+assert(requestHtml.includes('mailto:info@lemmatree.com'), 'Request page is missing the approved LemmaTree intake destination.');
+assert(!requestText.includes('being configured'), 'Request page still exposes the dead launch-dependency message.');
+assert([...requestHtml.matchAll(/<h1(?:\s|>)/g)].length === 1, 'Request page must contain exactly one h1.');
+
 // Palette guard — no decorative neon brand colours may reach the built CSS.
 async function filesUnder(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -150,6 +168,10 @@ for (const script of clientScripts) gzipBytes += gzipSync(await readFile(script)
 const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].map((match) => match[1]);
 for (const script of inlineScripts) gzipBytes += gzipSync(script).byteLength;
 assert(gzipBytes < 60 * 1024, `Client JavaScript exceeds the 60 KB gzip budget: ${gzipBytes} bytes.`);
+for (const script of clientScripts) {
+  const source = await readFile(script, 'utf8');
+  assert(!source.includes('Math.random'), `Runtime randomness found in ${path.relative(distRoot, script)}.`);
+}
 
 const builtPages = [];
 for (const file of distFiles.filter((file) => file.endsWith('.html'))) {

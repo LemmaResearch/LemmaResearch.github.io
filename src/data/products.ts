@@ -35,11 +35,11 @@ export const PRODUCTS: Product[] = [
     verb: 'Work',
     line: 'Where the work is done.',
     body:
-      "An isolated cloud computer for every employee's agents. A real machine — filesystem, shell, persistent state — not a container with a chat window on top. Policy is enforced at the machine boundary, so it holds no matter which agent runs inside.",
+      "A controlled cloud computer for agent work: filesystem, shell and persistent state within a configured company boundary. The workspace makes the intended scope visible before work begins.",
     caps: [
       {
         k: 'Three modes',
-        v: 'Chat to ask. Cowork to delegate a whole task. Code to build in a sandbox that can reach nothing else.',
+        v: 'Chat to ask. Cowork to delegate a whole task. Code to build inside a configured sandbox.',
       },
       {
         k: 'Bring your agent',
@@ -47,7 +47,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         k: 'The boundary',
-        v: 'The workspace <em>is</em> the permission. An agent cannot exceed the machine it runs on, so scope is structural, not advisory.',
+        v: 'The workspace defines the intended permission boundary. Network, tool and connector settings remain part of that boundary and must be reviewed.',
       },
     ],
     dims: ['Scope', 'Isolation', 'Cost'],
@@ -58,7 +58,7 @@ export const PRODUCTS: Product[] = [
       points: [
         { k: 'Chat', v: 'Ask a question against the workspace. Read-only; nothing changes.' },
         { k: 'Cowork', v: 'Delegate a whole task. The agent acts, but every boundary that matters is gated.' },
-        { k: 'Code', v: 'Build in a sandbox that can reach nothing else — no network, no other systems, no surprises.' },
+        { k: 'Code', v: 'Build in a sandbox with an explicit network, tool and integration boundary.' },
       ],
     },
   },
@@ -69,7 +69,7 @@ export const PRODUCTS: Product[] = [
     verb: 'Sign',
     line: 'The approval and the record.',
     body:
-      'A human decides at every boundary that matters — in about thirty seconds, from the phone already in their pocket. The decision is signed against their identity, and the record it produces outlives us.',
+      'A human decides at consequential boundaries. The request states what the agent wants to do, what it touches and which policy applies; the outcome is tied to the reviewer and added to the action record.',
     caps: [
       {
         k: 'Approve anywhere',
@@ -81,18 +81,18 @@ export const PRODUCTS: Product[] = [
       },
       {
         k: 'The record',
-        v: 'Tamper-evident, append-only, exportable — and verifiable by a third party without our console or our cooperation.',
+        v: 'The decision record is designed for export. Its validation mechanism, threat model and limitations must be documented before any stronger assurance claim is made.',
       },
     ],
     dims: ['Attribution', 'Auditability', 'Answerability'],
     demo: 'approval',
     detail: {
-      label: 'Verifiable without us',
-      heading: 'The record proves itself to someone who does not trust us — and never has to.',
+      label: 'The record boundary',
+      heading: 'A decision record with a reviewer, policy, outcome and documented validation scope.',
       points: [
-        { k: 'Signed', v: 'Every decision is signed against the human identity that made it. Attribution is cryptographic, not logged.' },
-        { k: 'Append-only', v: 'The trail is tamper-evident: a later entry can never quietly rewrite an earlier one.' },
-        { k: 'Exportable', v: 'A regulator verifies the chain with the public record alone — no LemmaLabs console, no cooperation from us.' },
+        { k: 'Attribution', v: 'The record associates a decision with the reviewer identity and authority used at the time.' },
+        { k: 'History', v: 'Changes and corrections remain visible instead of silently replacing the earlier state.' },
+        { k: 'Export', v: 'The record can be carried into review workflows with its policy, outcome and evidence references.' },
       ],
     },
   },
@@ -107,15 +107,15 @@ export const PRODUCTS: Product[] = [
     caps: [
       {
         k: 'Grounded output',
-        v: 'Every non-obvious claim carries a source the reader can open. Agents stop inventing what the organisation already decided.',
+        v: 'Non-obvious claims can carry a source the reader can open, so existing organisational decisions remain inspectable.',
       },
       {
         k: 'Permissioned',
-        v: "The graph inherits access from the systems it draws on, so it can never become a path to data someone shouldn't reach.",
+        v: 'The graph is designed to apply the permissions of connected systems. Connector and cache behaviour remain part of the reviewed boundary.',
       },
       {
         k: 'Compounding',
-        v: 'Every resolved question becomes a citable result. The graph gets more valuable the longer it runs.',
+        v: 'Resolved questions can become citable results when their evidence and permission context are retained.',
       },
     ],
     dims: ['Explainability', 'Provenance'],
@@ -145,7 +145,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         k: 'Blast radius',
-        v: 'Every change is scored for what it can reach before it runs. Large radius means a human gate, automatically.',
+        v: 'The pipeline is designed to assess what a change can reach before it runs and apply a configured human gate to larger-radius changes.',
       },
       {
         k: 'Provenance',
@@ -160,7 +160,7 @@ export const PRODUCTS: Product[] = [
       points: [
         { k: 'Scored', v: 'Before it runs, each diff is scored for reach: which systems, which data, how many records.' },
         { k: 'Small radius', v: 'Contained changes ship on green checks alone. Speed where it is safe.' },
-        { k: 'Large radius', v: 'Anything that can touch production at scale takes a human gate — no exceptions, no override.' },
+        { k: 'Large radius', v: 'Production-scale reach can require a human gate under the configured release policy.' },
       ],
     },
   },
